@@ -10,7 +10,7 @@ module.exports = function getEmbeddedStyles (html) {
   var embeddedStyles = []
   cheerio.load(html)('style').each(function (i, element) {
     element.children.forEach(function (child) {
-      embeddedStyles.push(child.data)
+      embeddedStyles.push(child.data.trim())
     })
   })
 
